@@ -1,6 +1,7 @@
 # EasySpectrometer_ESP32
 
 ESP32と高精度ADC、ILX511リニアイメージセンサを組み合わせた自作分光器のための、高機能Web解析ツールです。
+<img width="1282" height="909" alt="EasySpectrometer_ESP32" src="https://github.com/user-attachments/assets/a0c9d13a-91c3-4045-9388-fa3e259d2484" />
 
 ## 🚀 オンラインで今すぐ使う
 以下のURLにアクセスするだけで、ブラウザから直接分光器を制御・計測できます。
