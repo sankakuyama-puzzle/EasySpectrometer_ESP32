@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>EasySpectrometer32 Web</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.1/p5.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <main id="main-area">
+            <div id="canvas-container"></div>
+            <!-- 下部パネル：左にオーバーレイ、右に波長設定 -->
+            <div id="bottom-panel">
+                <div class="panel-section">
+                    <span class="panel-label">OVERLAY (Background Reference):</span>
+                    <div class="button-row">
+                        <button id="btnSetCurrent">SET CURRENT</button>
+                        <button id="btnLoadCSV">LOAD FROM CSV</button>
+                        <button id="btnClearOverlay">CLEAR</button>
+                    </div>
+                </div>
+                <div class="panel-section">
+                    <span class="panel-label">WAVELENGTH CONFIG:</span>
+                    <div class="input-row">
+                        <label>Intercept:</label> <input type="text" id="inputIntercept">
+                        <label>Slope:</label> <input type="text" id="inputSlope">
+                        <button id="btnUpdateCali">SAVE TO BROWSER</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside id="sidebar">
+            <div class="control-group">
+                <div id="status-indicator-row"><div id="comm-dot"></div></div>
+                <button id="connectBtn" class="btn-connect">CONNECT PORT</button>
+                <button id="btnResetPort" class="btn-red">RESET PORT</button>
+            </div>
+            <div class="control-group separator">
+                <button id="btnAutoMode">AUTO MODE: ON</button>
+                <button id="btnAutoScale">AUTO SCALE: ON</button>
+            </div>
+            <div class="control-group separator">
+                <button id="btnMode" class="btn-blue">MODE: EMISS</button>
+                <button id="btnMeasure" class="btn-orange">MEASURE</button>
+                <button id="btnDarkCalib" class="btn-pink">DARK CALIB</button>
+                <button id="btnRefCalib" class="btn-pink">REF CALIB</button>
+            </div>
+            <div class="control-group separator">
+                <span class="group-title">INTERVAL MEASURE</span>
+                <span id="intervalInfo" class="group-info">Step: 10s / Count: 5</span>
+                <div class="grid-4">
+                    <button id="btnStepMinus" class="small">S -</button>
+                    <button id="btnStepPlus" class="small">S +</button>
+                    <button id="btnCountMinus" class="small">C -</button>
+                    <button id="btnCountPlus" class="small">C +</button>
+                </div>
+                <button id="btnIntervalToggle" class="btn-green">START INTERVAL</button>
+            </div>
+            <div class="control-group separator">
+                <span class="group-title">SAMPLING (Avg)</span>
+                <div class="grid-5">
+                    <button id="avg1" class="avg-btn">1</button>
+                    <button id="avg2" class="avg-btn">2</button>
+                    <button id="avg3" class="avg-btn">3</button>
+                    <button id="avg4" class="avg-btn">4</button>
+                    <button id="avg5" class="avg-btn">5</button>
+                </div>
+            </div>
+            <div class="control-group separator">
+                <span id="expLabel" class="group-title">EXPOSURE: 0.5 s</span>
+                <div class="grid-4">
+                    <button id="expMinus10" class="small">- 1.0</button>
+                    <button id="expMinus01" class="small">- 0.1</button>
+                    <button id="expPlus01" class="small">+ 0.1</button>
+                    <button id="expPlus10" class="small">+ 1.0</button>
+                </div>
+            </div>
+            <div class="control-group separator">
+                <span id="smoothLabel" class="group-title">SMOOTHING: 5</span>
+                <div class="grid-2">
+                    <button id="btnSmoothLess">LESS</button>
+                    <button id="btnSmoothMore">MORE</button>
+                </div>
+            </div>
+            <div class="control-group separator">
+                <button id="btnSaveCSV">SAVE CURRENT CSV</button>
+            </div>
+        </aside>
+    </div>
+    <script src="sketch.js"></script>
+</body>
+</html>
